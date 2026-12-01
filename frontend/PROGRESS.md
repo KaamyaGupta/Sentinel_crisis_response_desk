@@ -83,15 +83,15 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 
 | FILE / AREA | STATUS | NOTE |
 |---|---|---|
-| `package.json` | partial | Has Next `^16.0.7` (16.4.6), React `^19.2.0`, `lucide-react`, Tailwind v4, TypeScript `^5.9.0`. Runs on port `5500`. Missing `lint` script / ESLint. `npm run build` (`next build`) crashes in Turbopack on Windows; `next build --webpack` passes. |
-| `next.config.ts` | partial | Has non-standard `agentRules: false` and `turbopack: { root: process.cwd() }`. |
+| `package.json` | complete | Has Next `^16.0.7` (16.4.6), React `^19.2.0`, `lucide-react`, Tailwind v4, TypeScript `^5.9.0`. Runs on port `5500`. `"build"` uses `next build --webpack`. Missing `lint` script / ESLint (needs user approval to add). |
+| `next.config.ts` | complete | `reactStrictMode: true`, `turbopack: { root: process.cwd() }`; removed non-standard `agentRules: false`. |
 | `tsconfig.json` | complete | Strict TypeScript with `@/* -> ./src/*`; `npx tsc --noEmit` passes. |
 | `postcss.config.mjs` | complete | Uses `@tailwindcss/postcss` for Tailwind v4. |
 | `.env.example` | complete | Defines `NEXT_PUBLIC_AUTH_API_URL` and `NEXT_PUBLIC_INCIDENT_API_URL` (no secrets). |
-| Fonts (`src/app/layout.tsx`) | complete | Loads `Plus_Jakarta_Sans`, `Inter`, `IBM_Plex_Mono` via `next/font/google` with CSS variables (`--font-jakarta`, `--font-inter`, `--font-plex`). Note: requires network access at build time. |
-| Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, focus ring, `surface` utility, reduced motion. |
-| `src/components/ui/` | partial | Has `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx`, `states.tsx` (`EmptyState`, `LoadingState`, `ErrorState`), `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`. `page-heading.tsx` (`Breadcrumbs`, `PageHeading`) lives in `ui/` instead of `shared/`. |
-| `src/components/shared/` | partial | Only `logo.tsx` exists. Missing `PageHeader`, `PlannedFeature`, `SampleDataNotice`, `StatCard`, `SearchFilterBar`. |
+| Fonts (`src/app/layout.tsx`) | complete | Loads `Plus_Jakarta_Sans`, `Inter`, `IBM_Plex_Mono` via `next/font/google` with CSS variables (`--font-jakarta`, `--font-inter`, `--font-plex`). Note: requires network access on first build. |
+| Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, radius/shadow tokens, focus ring, `surface` utility, reduced motion. |
+| `src/components/ui/` | complete | `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `Input`, `Select`, `Textarea`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx` (`Table`, `THead`, `TBody`, `Tr`, `Th`, `Td`), `states.tsx`, `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`, `page-heading.tsx`. |
+| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`. |
 | `src/components/layout/` | partial | `public-header.tsx`, `public-footer.tsx`, `public-shell.tsx` are complete (links currently 404). `portal-shell.tsx`, `portal-sidebar.tsx`, `portal-header.tsx` lack `theme/accent` prop, breadcrumbs, notifications placeholder, citizen mobile bottom-nav, and auth guard. |
 | `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `workspaces`, `authRoutes`. |
 | `src/lib/api.ts` | complete | Typed fetch wrapper matching real auth & incident endpoints (`Bearer` token, `ApiError`, `isUnauthorized`). |
@@ -100,7 +100,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | `src/types/index.ts` | complete | Typed `User`, `AuthSuccess`, `ProfileResponse`, `Incident`, `IncidentInput`, `IncidentUpdate`, `Severity`, `IncidentStatus`, etc. matching backend schemas. |
 | `src/app/page.tsx` | partial | Foundation stub with hero headline, `"Foundation"` eyebrow, 5-step list, 3 cards. Full Phase E1 home page not built. |
 | `src/app/not-found.tsx` | complete | Styled 404 page using `PublicShell`. |
-| `/dev/components` | missing | Temporary UI primitive preview page needed in Phase B. |
+| `/dev/components` | complete (temporary) | Temporary UI & design system preview page (`src/app/dev/components/`); remove in Phase J. |
 | Public routes (`/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/login`, `/register`) | missing | Not created yet (currently 404). |
 | Citizen routes (`/citizen/*`) | missing | No layout or pages created yet (currently 404). |
 | Response routes (`/response/*`) | missing | No layout or pages created yet (currently 404). |
@@ -112,7 +112,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 ## 3. Phase Checklist
 
 - [x] **Phase A**: Audit and repair plan (completed)
-- [ ] **Phase B**: Foundation repair and design system
+- [x] **Phase B**: Foundation repair and design system (completed)
 - [ ] **Phase C**: Layout shells and navigation
 - [ ] **Phase D**: Auth and API integration
 - [ ] **Phase E**: Public website (E1: Home, E2: Subpages)
@@ -126,11 +126,10 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 
 ## 4. Known Issues
 
-1. **Turbopack build panic on Windows**: `npm run build` (`next build`) panics in Turbopack while processing `src/app/globals.css` (`TurbopackInternalError: Failed to write app endpoint /page`, `node process exited before we could connect to it with exit code: 0`). `npx next build --webpack` succeeds cleanly.
-2. **Offline font fetch**: `src/app/layout.tsx` uses `next/font/google`, which fails during builds in offline/sandboxed environments (`ENOTFOUND fonts.googleapis.com`). Builds succeed when online.
-3. **No lint script**: `frontend/package.json` has no `lint` script and `eslint` / `eslint-config-next` are not installed.
-4. **Non-standard config key**: `frontend/next.config.ts` has `agentRules: false`.
-5. **Broken navigation links (expected at this stage)**: `PublicHeader`, `PublicFooter`, `PortalHeader` workspace switcher, and Home CTA buttons point to routes not yet created (`/login`, `/register`, `/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/citizen/*`, `/response/*`, `/command/*`, `/recovery/*`).
-6. **CORS port sensitivity**: Running Next.js on port `5500` aligns with `.env.example` (`FRONTEND_URL=http://localhost:5500`). If run on port `3000` in an environment where `FRONTEND_URL=http://localhost:5500` is set, backend CORS will block browser requests.
-7. **Legacy files preserved**: `frontend/index.html`, `frontend/css/`, `frontend/js/`, and `frontend/server.js` remain intact until migration is verified.
-8. **Root `package.json` + `.gitignore`**: Root directory has a minimal `package.json` (`dotenv`) and modified `.gitignore` (`.next/` added by previous agent).
+1. **Offline font fetch on clean cache**: `src/app/layout.tsx` uses `next/font/google`, which requires network access to `fonts.googleapis.com` when `.next` font cache is not warm.
+2. **No lint script**: `frontend/package.json` has no `lint` script and `eslint` / `eslint-config-next` are not installed (awaiting dependency approval if desired).
+3. **Broken navigation links (expected until Phases C–E)**: `PublicHeader`, `PublicFooter`, `PortalHeader` workspace switcher, and Home CTA buttons point to routes not yet created (`/login`, `/register`, `/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/citizen/*`, `/response/*`, `/command/*`, `/recovery/*`).
+4. **Temporary preview route**: `/dev/components` exists for Phase B verification and should be deleted in Phase J.
+5. **CORS port sensitivity**: Running Next.js on port `5500` aligns with `.env.example` (`FRONTEND_URL=http://localhost:5500`). If run on port `3000` in an environment where `FRONTEND_URL=http://localhost:5500` is set, backend CORS will block browser requests.
+6. **Legacy files preserved**: `frontend/index.html`, `frontend/css/`, `frontend/js/`, and `frontend/server.js` remain intact until migration is verified.
+7. **Root `package.json` + `.gitignore`**: Root directory has a minimal `package.json` (`dotenv`) and modified `.gitignore` (`.next/` added by previous agent).
