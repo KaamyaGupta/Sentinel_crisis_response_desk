@@ -92,8 +92,8 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, radius/shadow tokens, focus ring, `surface` utility, reduced motion. |
 | `src/components/ui/` | complete | `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `Input`, `Select`, `Textarea`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx` (`Table`, `THead`, `TBody`, `Tr`, `Th`, `Td`), `states.tsx`, `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`, `page-heading.tsx`. |
 | `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`. |
-| `src/components/layout/` | partial | `public-header.tsx`, `public-footer.tsx`, `public-shell.tsx` are complete (links currently 404). `portal-shell.tsx`, `portal-sidebar.tsx`, `portal-header.tsx` lack `theme/accent` prop, breadcrumbs, notifications placeholder, citizen mobile bottom-nav, and auth guard. |
-| `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `workspaces`, `authRoutes`. |
+| `src/components/layout/` | partial | `public-header.tsx` (`PublicHeader` / `PublicNav`), `public-footer.tsx`, `public-shell.tsx` complete. `portal-shell.tsx`, `portal-sidebar.tsx`, `portal-header.tsx` complete for Phase C (accent themes, breadcrumbs, notifications placeholder, citizen mobile bottom-nav); client-side auth guard pending Phase D. |
+| `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `citizenBottomNav`, `portalConfigs`, `workspaces`, `authRoutes`. |
 | `src/lib/api.ts` | complete | Typed fetch wrapper matching real auth & incident endpoints (`Bearer` token, `ApiError`, `isUnauthorized`). |
 | `src/lib/auth.ts` | partial | Uses exact legacy keys (`disaster_coord_token`, `disaster_coord_user`, `disaster_activity_log`). Missing JWT payload decode (for display/expiry) and `isTokenExpired()` check. |
 | `src/lib/utils.ts` | complete | `cn`, `formatDateTime`, `initials`. |
@@ -101,11 +101,11 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | `src/app/page.tsx` | partial | Foundation stub with hero headline, `"Foundation"` eyebrow, 5-step list, 3 cards. Full Phase E1 home page not built. |
 | `src/app/not-found.tsx` | complete | Styled 404 page using `PublicShell`. |
 | `/dev/components` | complete (temporary) | Temporary UI & design system preview page (`src/app/dev/components/`); remove in Phase J. |
-| Public routes (`/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/login`, `/register`) | missing | Not created yet (currently 404). |
-| Citizen routes (`/citizen/*`) | missing | No layout or pages created yet (currently 404). |
-| Response routes (`/response/*`) | missing | No layout or pages created yet (currently 404). |
-| Command routes (`/command/*`) | missing | No layout or pages created yet (currently 404). |
-| Recovery routes (`/recovery/*`) | missing | No layout or pages created yet (currently 404). |
+| Public routes (`/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/login`, `/register`) | stubbed | Minimal `PageHeader` + `PlannedFeature` pages wired so zero 404s; full content in Phases D–E. |
+| Citizen routes (`/citizen/*`) | stubbed | `layout.tsx` (`PortalShell` + bottom-nav), `/citizen` redirect, and all 7 route stubs wired. |
+| Response routes (`/response/*`) | stubbed | `layout.tsx` (`PortalShell`), `/response` redirect, and all 10 route stubs wired. |
+| Command routes (`/command/*`) | stubbed | `layout.tsx` (`PortalShell`), `/command` redirect, and all 7 route stubs wired. |
+| Recovery routes (`/recovery/*`) | stubbed | `layout.tsx` (`PortalShell`), `/recovery` redirect, and all 5 route stubs wired. |
 
 ---
 
@@ -113,7 +113,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 
 - [x] **Phase A**: Audit and repair plan (completed)
 - [x] **Phase B**: Foundation repair and design system (completed)
-- [ ] **Phase C**: Layout shells and navigation
+- [x] **Phase C**: Layout shells and navigation (completed)
 - [ ] **Phase D**: Auth and API integration
 - [ ] **Phase E**: Public website (E1: Home, E2: Subpages)
 - [ ] **Phase F**: Citizen portal (F1, F2)
@@ -128,7 +128,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 
 1. **Offline font fetch on clean cache**: `src/app/layout.tsx` uses `next/font/google`, which requires network access to `fonts.googleapis.com` when `.next` font cache is not warm.
 2. **No lint script**: `frontend/package.json` has no `lint` script and `eslint` / `eslint-config-next` are not installed (awaiting dependency approval if desired).
-3. **Broken navigation links (expected until Phases C–E)**: `PublicHeader`, `PublicFooter`, `PortalHeader` workspace switcher, and Home CTA buttons point to routes not yet created (`/login`, `/register`, `/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/citizen/*`, `/response/*`, `/command/*`, `/recovery/*`).
+3. **Auth guard & real content pending Phases D–I**: All 35 navigation routes resolve cleanly to minimal stubs (`PageHeader` + `PlannedFeature`) with zero 404s; login/register wiring, portal route protection, and full workspace views arrive in Phases D–I.
 4. **Temporary preview route**: `/dev/components` exists for Phase B verification and should be deleted in Phase J.
 5. **CORS port sensitivity**: Running Next.js on port `5500` aligns with `.env.example` (`FRONTEND_URL=http://localhost:5500`). If run on port `3000` in an environment where `FRONTEND_URL=http://localhost:5500` is set, backend CORS will block browser requests.
 6. **Legacy files preserved**: `frontend/index.html`, `frontend/css/`, `frontend/js/`, and `frontend/server.js` remain intact until migration is verified.

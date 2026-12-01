@@ -81,3 +81,5 @@ export function PublicHeader() {
     </header>
   );
 }
+
+export const PublicNav = PublicHeader;

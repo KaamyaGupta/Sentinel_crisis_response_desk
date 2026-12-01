@@ -33,6 +33,18 @@ export type NavGroup = {
   items: NavItem[];
 };
 
+export type PortalId = "citizen" | "response" | "command" | "recovery";
+export type PortalAccent = "teal" | "navy" | "amber" | "sage";
+
+export type PortalConfig = {
+  id: PortalId;
+  title: string;
+  basePath: string;
+  accent: PortalAccent;
+  groups: NavGroup[];
+  bottomNav?: NavItem[];
+};
+
 export const authRoutes = {
   login: "/login",
   register: "/register",
@@ -143,3 +155,43 @@ export const recoveryNav: NavGroup[] = [
     ],
   },
 ];
+
+export const citizenBottomNav: NavItem[] = [
+  { href: "/citizen/dashboard", label: "Home", icon: House },
+  { href: "/citizen/sos", label: "SOS", icon: LifeBuoy },
+  { href: "/citizen/requests", label: "Requests", icon: ClipboardList },
+  { href: "/citizen/alerts", label: "Alerts", icon: Bell },
+  { href: "/citizen/safe-places", label: "Safe", icon: MapPin },
+];
+
+export const portalConfigs: Record<PortalId, PortalConfig> = {
+  citizen: {
+    id: "citizen",
+    title: "Citizen Portal",
+    basePath: "/citizen",
+    accent: "teal",
+    groups: citizenNav,
+    bottomNav: citizenBottomNav,
+  },
+  response: {
+    id: "response",
+    title: "Unified Response",
+    basePath: "/response",
+    accent: "navy",
+    groups: responseNav,
+  },
+  command: {
+    id: "command",
+    title: "Government Command",
+    basePath: "/command",
+    accent: "amber",
+    groups: commandNav,
+  },
+  recovery: {
+    id: "recovery",
+    title: "Recovery Workspace",
+    basePath: "/recovery",
+    accent: "sage",
+    groups: recoveryNav,
+  },
+};
