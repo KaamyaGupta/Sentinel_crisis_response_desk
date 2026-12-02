@@ -91,14 +91,14 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | Fonts (`src/app/layout.tsx`) | complete | Loads `Plus_Jakarta_Sans`, `Inter`, `IBM_Plex_Mono` via `next/font/google` with CSS variables (`--font-jakarta`, `--font-inter`, `--font-plex`). Note: requires network access on first build. |
 | Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, radius/shadow tokens, focus ring, `surface` utility, reduced motion. |
 | `src/components/ui/` | complete | `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `Input`, `Select`, `Textarea`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx` (`Table`, `THead`, `TBody`, `Tr`, `Th`, `Td`), `states.tsx`, `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`, `page-heading.tsx`. |
-| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`, `auth-form.tsx`, `auth-guard.tsx`. |
-| `src/components/layout/` | complete | `public-header.tsx` (`PublicHeader` / `PublicNav` with live session state), `public-footer.tsx`, `public-shell.tsx`, `portal-shell.tsx` (wrapped in `AuthGuard`), `portal-sidebar.tsx`, `portal-header.tsx` (session expiry label + working logout). |
+| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`, `auth-form.tsx`, `auth-guard.tsx`, `home-hero-visual.tsx`, `home-previews.tsx`, `home-sections.tsx`. |
+| `src/components/layout/` | complete | `public-header.tsx` (`PublicHeader` / `PublicNav` with live session state), `public-footer.tsx` (structured multi-column footer), `public-shell.tsx`, `portal-shell.tsx` (wrapped in `AuthGuard`), `portal-sidebar.tsx`, `portal-header.tsx` (session expiry label + working logout). |
 | `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `citizenBottomNav`, `portalConfigs`, `workspaces`, `authRoutes`. |
 | `src/lib/api.ts` | complete | Typed fetch wrapper matching real auth & incident endpoints (`Bearer` token, `ApiError`, `isUnauthorized`, auto-clear & event dispatch on authenticated `401`). |
 | `src/lib/auth.ts` | complete | Legacy storage keys (`disaster_coord_token`, `disaster_coord_user`, `disaster_activity_log`), client-only `decodeJwtPayload`, `isTokenExpired`, `getValidToken`, `saveSession`, `clearSession`, `getSafeRedirectPath`. |
 | `src/lib/utils.ts` | complete | `cn`, `formatDateTime`, `initials`. |
 | `src/types/index.ts` | complete | Typed `User`, `JwtPayload`, `AuthSuccess`, `ProfileResponse`, `Incident`, `IncidentInput`, `IncidentUpdate`, `Severity`, `IncidentStatus`, etc. matching backend schemas. |
-| `src/app/page.tsx` | partial | Foundation stub with hero headline, `"Foundation"` eyebrow, 5-step list, 3 cards. Full Phase E1 home page not built. |
+| `src/app/page.tsx` | complete | Phase E1 public home page with bespoke SVG/CSS civic map hero, emergency CTA, platform intro, sample-labelled situation & alert previews, 5-stage workflow, 4-workspace ecosystem, capabilities, preparedness resources, trust & transparency, and footer. |
 | `src/app/not-found.tsx` | complete | Styled 404 page using `PublicShell`. |
 | `/dev/components` | complete (temporary) | Temporary UI & design system preview page (`src/app/dev/components/`); remove in Phase J. |
 | `/login` & `/register` | complete | Connected to real `POST /api/auth/login` and `POST /api/auth/signup` with validation, loading state, `?next=` redirect, and `?expired=1` banner. |
@@ -116,7 +116,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 - [x] **Phase B**: Foundation repair and design system (completed)
 - [x] **Phase C**: Layout shells and navigation (completed)
 - [x] **Phase D**: Auth and API integration (completed)
-- [ ] **Phase E**: Public website (E1: Home, E2: Subpages)
+- [ ] **Phase E**: Public website (**E1: Home completed**; E2: Subpages pending)
 - [ ] **Phase F**: Citizen portal (F1, F2)
 - [ ] **Phase G**: Unified Response operations (G1, G2, G3)
 - [ ] **Phase H**: Government Command centre (H1, H2)
