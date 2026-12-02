@@ -1,17 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 import { publicNav } from "@/config/navigation";
+import { AUTH_CHANGE_EVENT, isLoggedIn } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 export function PublicHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setSignedIn(isLoggedIn());
+    sync();
+    window.addEventListener(AUTH_CHANGE_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-ivory/95 backdrop-blur-sm">
@@ -36,12 +49,20 @@ export function PublicHeader() {
           })}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <Button href="/login" variant="ghost" size="sm">
-            Sign in
-          </Button>
-          <Button href="/register" size="sm">
-            Create account
-          </Button>
+          {signedIn ? (
+            <Button href="/response/dashboard" size="sm">
+              Open workspace
+            </Button>
+          ) : (
+            <>
+              <Button href="/login" variant="ghost" size="sm">
+                Sign in
+              </Button>
+              <Button href="/register" size="sm">
+                Create account
+              </Button>
+            </>
+          )}
         </div>
         <button
           type="button"
@@ -69,12 +90,20 @@ export function PublicHeader() {
             ))}
           </nav>
           <div className="mt-4 flex gap-2">
-            <Button href="/login" variant="outline" className="flex-1">
-              Sign in
-            </Button>
-            <Button href="/register" className="flex-1">
-              Create account
-            </Button>
+            {signedIn ? (
+              <Button href="/response/dashboard" className="flex-1">
+                Open workspace
+              </Button>
+            ) : (
+              <>
+                <Button href="/login" variant="outline" className="flex-1">
+                  Sign in
+                </Button>
+                <Button href="/register" className="flex-1">
+                  Create account
+                </Button>
+              </>
+            )}
           </div>
         </div>
       ) : null}

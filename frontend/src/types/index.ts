@@ -4,6 +4,14 @@ export type User = {
   email: string;
 };
 
+export type JwtPayload = {
+  userId?: string;
+  email?: string;
+  name?: string;
+  iat?: number;
+  exp?: number;
+};
+
 export type AuthSuccess = {
   success: true;
   message: string;

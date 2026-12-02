@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { PublicShell } from "@/components/layout/public-shell";
+import { AuthForm } from "@/components/shared/auth-form";
 import { PageHeader } from "@/components/shared/page-header";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { LoadingState } from "@/components/ui/states";
 
 export default function RegisterPage() {
   return (
@@ -12,10 +14,9 @@ export default function RegisterPage() {
           description="Register to report incidents and coordinate emergency assistance."
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Create account" }]}
         />
-        <PlannedFeature
-          title="Registration form"
-          description="Account creation connected to the auth service (/api/auth/signup) will be wired in Phase D."
-        />
+        <Suspense fallback={<LoadingState label="Loading registration form" />}>
+          <AuthForm mode="register" />
+        </Suspense>
       </div>
     </PublicShell>
   );

@@ -6,9 +6,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { Bell, Menu } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/page-heading";
 import { ProfileMenu } from "@/components/ui/profile-menu";
+import { useToast } from "@/components/ui/toast";
 import { workspaces, type NavGroup, type PortalAccent } from "@/config/navigation";
-import { clearSession, getStoredUser } from "@/lib/auth";
-import { cn } from "@/lib/utils";
+import {
+  AUTH_CHANGE_EVENT,
+  clearSession,
+  getStoredUser,
+  getTokenExpiryDate,
+  getValidToken,
+} from "@/lib/auth";
+import { cn, formatDateTime } from "@/lib/utils";
 import type { User } from "@/types";
 
 const accentBorder: Record<PortalAccent, string> = {
@@ -31,12 +38,27 @@ export function PortalHeader({
 }) {
   const pathname = usePathname();
   const router = useRouter();
+  const toast = useToast();
   const [user, setUser] = useState<User | null>(null);
+  const [expiresLabel, setExpiresLabel] = useState<string | null>(null);
   const [notifOpen, setNotifOpen] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setUser(getStoredUser());
+    function syncSession() {
+      const token = getValidToken();
+      setUser(token ? getStoredUser() : null);
+      const exp = token ? getTokenExpiryDate(token) : null;
+      setExpiresLabel(exp ? `Session until ${formatDateTime(exp)}` : null);
+    }
+
+    syncSession();
+    window.addEventListener(AUTH_CHANGE_EVENT, syncSession);
+    window.addEventListener("storage", syncSession);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, syncSession);
+      window.removeEventListener("storage", syncSession);
+    };
   }, []);
 
   useEffect(() => {
@@ -139,13 +161,17 @@ export function PortalHeader({
             name={user.name}
             email={user.email}
             items={[
+              ...(expiresLabel
+                ? [{ label: expiresLabel, onSelect: () => toast(expiresLabel, "info") }]
+                : []),
               { label: "Public site", href: "/" },
               {
                 label: "Log out",
                 onSelect: () => {
                   clearSession();
                   setUser(null);
-                  router.push("/login");
+                  toast("You have been logged out.", "info");
+                  router.replace("/login");
                 },
               },
             ]}

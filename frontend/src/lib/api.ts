@@ -1,3 +1,4 @@
+import { clearSession, notifyUnauthorized } from "@/lib/auth";
 import type {
   AuthSuccess,
   IncidentInput,
@@ -48,6 +49,10 @@ export async function apiRequest<T>(url: string, options: RequestOptions = {}): 
   const data = (await response.json().catch(() => ({}))) as { message?: string };
 
   if (!response.ok) {
+    if (response.status === 401 && token) {
+      clearSession();
+      notifyUnauthorized();
+    }
     throw new ApiError(data.message || "Request failed", response.status);
   }
 

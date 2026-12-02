@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import { PublicShell } from "@/components/layout/public-shell";
+import { AuthForm } from "@/components/shared/auth-form";
 import { PageHeader } from "@/components/shared/page-header";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { LoadingState } from "@/components/ui/states";
 
 export default function LoginPage() {
   return (
@@ -9,13 +11,12 @@ export default function LoginPage() {
         <PageHeader
           eyebrow="Account Access"
           title="Sign in"
-          description="Access the Citizen, Response, Command, and Recovery workspaces."
+          description="Access the Citizen, Unified Response, Government Command, and Recovery workspaces."
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sign in" }]}
         />
-        <PlannedFeature
-          title="Authentication form"
-          description="Sign-in connected to the auth service (/api/auth/login) will be wired in Phase D."
-        />
+        <Suspense fallback={<LoadingState label="Loading sign-in form" />}>
+          <AuthForm mode="login" />
+        </Suspense>
       </div>
     </PublicShell>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PortalHeader } from "@/components/layout/portal-header";
 import { PortalSidebar } from "@/components/layout/portal-sidebar";
+import { AuthGuard } from "@/components/shared/auth-guard";
 import { portalConfigs, type PortalAccent, type PortalId } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,8 @@ export function PortalShell({
   const bottomNav = config.bottomNav;
 
   return (
-    <div className="min-h-screen bg-ivory lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
+    <AuthGuard>
+      <div className="min-h-screen bg-ivory lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
       <div className="hidden lg:block">
         <div className="sticky top-0 h-screen">
           <PortalSidebar
@@ -101,6 +103,7 @@ export function PortalShell({
           </ul>
         </nav>
       ) : null}
-    </div>
+      </div>
+    </AuthGuard>
   );
 }
