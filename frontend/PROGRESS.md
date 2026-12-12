@@ -91,8 +91,8 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | Fonts (`src/app/layout.tsx`) | complete | Loads `Plus_Jakarta_Sans`, `Inter`, `IBM_Plex_Mono` via `next/font/google` with CSS variables (`--font-jakarta`, `--font-inter`, `--font-plex`). Note: requires network access on first build. |
 | Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, radius/shadow tokens, focus ring, `surface` utility, reduced motion. |
 | `src/components/ui/` | complete | `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `Input`, `Select`, `Textarea`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx` (`Table`, `THead`, `TBody`, `Tr`, `Th`, `Td`), `states.tsx`, `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`, `page-heading.tsx`. |
-| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`, `auth-form.tsx`, `auth-guard.tsx`, `home-hero-visual.tsx`, `home-previews.tsx`, `home-sections.tsx`, `workflow-stepper.tsx`, `hazard-section.tsx`, `contact-form.tsx`. |
-| `src/components/layout/` | complete | `public-header.tsx` (`PublicHeader` / `PublicNav` with live session state), `public-footer.tsx` (structured multi-column footer), `public-shell.tsx`, `portal-shell.tsx` (wrapped in `AuthGuard`), `portal-sidebar.tsx`, `portal-header.tsx` (session expiry label + working logout). |
+| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`, `auth-form.tsx`, `auth-guard.tsx`, `home-hero-visual.tsx`, `home-previews.tsx`, `home-sections.tsx`, `workflow-stepper.tsx`, `hazard-section.tsx`, `contact-form.tsx`, `citizen-sos-form.tsx`, `citizen-sos-receipt.tsx`, `citizen-requests-view.tsx`, `citizen-dashboard-view.tsx`. |
+| `src/components/layout/` | complete | `public-header.tsx` (`PublicHeader` / `PublicNav` with live session state), `public-footer.tsx` (structured multi-column footer), `public-shell.tsx`, `portal-shell.tsx` (wrapped in `AuthGuard`), `portal-sidebar.tsx`, `portal-header.tsx` (session expiry label, working logout, persistent SOS CTA across `/citizen/*`). |
 | `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `citizenBottomNav`, `portalConfigs`, `workspaces`, `authRoutes`. |
 | `src/lib/api.ts` | complete | Typed fetch wrapper matching real auth & incident endpoints (`Bearer` token, `ApiError`, `isUnauthorized`, auto-clear & event dispatch on authenticated `401`). |
 | `src/lib/auth.ts` | complete | Legacy storage keys (`disaster_coord_token`, `disaster_coord_user`, `disaster_activity_log`), client-only `decodeJwtPayload`, `isTokenExpired`, `getValidToken`, `saveSession`, `clearSession`, `getSafeRedirectPath`. |
@@ -103,7 +103,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | `/dev/components` | complete (temporary) | Temporary UI & design system preview page (`src/app/dev/components/`); remove in Phase J. |
 | `/login` & `/register` | complete | Connected to real `POST /api/auth/login` and `POST /api/auth/signup` with validation, loading state, `?next=` redirect, and `?expired=1` banner. |
 | Public sub-routes (`/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`) | complete | Phase E2 public subpages: mission/principles, interactive 5-stage stepper, emergency kit & helplines, 7-hazard data-driven guides, and validated contact form with honest "not connected yet" state. |
-| Citizen routes (`/citizen/*`) | stubbed | `layout.tsx` (`PortalShell` + bottom-nav), `/citizen` redirect, and all 7 route stubs wired. |
+| Citizen routes (`/citizen/*`) | partial | **F1 complete** (`dashboard`, `sos` connected to live `POST /api/incidents` + Geolocation API, `requests` filtering live `GET /api/incidents` by user); F2 (`alerts`, `safe-places`, `family-safety`, `preparedness`) stubbed. |
 | Response routes (`/response/*`) | stubbed | `layout.tsx` (`PortalShell`), `/response` redirect, and all 10 route stubs wired. |
 | Command routes (`/command/*`) | stubbed | `layout.tsx` (`PortalShell`), `/command` redirect, and all 7 route stubs wired. |
 | Recovery routes (`/recovery/*`) | stubbed | `layout.tsx` (`PortalShell`), `/recovery` redirect, and all 5 route stubs wired. |
@@ -117,7 +117,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 - [x] **Phase C**: Layout shells and navigation (completed)
 - [x] **Phase D**: Auth and API integration (completed)
 - [x] **Phase E**: Public website (E1: Home & E2: Subpages completed)
-- [ ] **Phase F**: Citizen portal (F1, F2)
+- [ ] **Phase F**: Citizen portal (**F1 completed**; F2 pending)
 - [ ] **Phase G**: Unified Response operations (G1, G2, G3)
 - [ ] **Phase H**: Government Command centre (H1, H2)
 - [ ] **Phase I**: Recovery workspace
