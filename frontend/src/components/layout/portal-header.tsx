@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, Menu } from "lucide-react";
+import { Bell, LifeBuoy, Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/page-heading";
 import { ProfileMenu } from "@/components/ui/profile-menu";
 import { useToast } from "@/components/ui/toast";
@@ -112,6 +113,13 @@ export function PortalHeader({
       </div>
 
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        {pathname.startsWith("/citizen") && pathname !== "/citizen/sos" ? (
+          <Button href="/citizen/sos" variant="danger" size="sm">
+            <LifeBuoy className="size-4" aria-hidden />
+            <span>SOS</span>
+          </Button>
+        ) : null}
+
         <nav aria-label="Workspaces" className="hidden items-center gap-1 md:flex">
           {workspaces.map((item) => {
             const active = item.label === activeWorkspace?.label;
