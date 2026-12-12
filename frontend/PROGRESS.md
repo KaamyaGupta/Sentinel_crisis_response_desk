@@ -91,7 +91,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | Fonts (`src/app/layout.tsx`) | complete | Loads `Plus_Jakarta_Sans`, `Inter`, `IBM_Plex_Mono` via `next/font/google` with CSS variables (`--font-jakarta`, `--font-inter`, `--font-plex`). Note: requires network access on first build. |
 | Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, radius/shadow tokens, focus ring, `surface` utility, reduced motion. |
 | `src/components/ui/` | complete | `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `Input`, `Select`, `Textarea`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx` (`Table`, `THead`, `TBody`, `Tr`, `Th`, `Td`), `states.tsx`, `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`, `page-heading.tsx`. |
-| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`, `auth-form.tsx`, `auth-guard.tsx`, `home-hero-visual.tsx`, `home-previews.tsx`, `home-sections.tsx`, `workflow-stepper.tsx`, `hazard-section.tsx`, `contact-form.tsx`, `citizen-sos-form.tsx`, `citizen-sos-receipt.tsx`, `citizen-requests-view.tsx`, `citizen-dashboard-view.tsx`. |
+| `src/components/shared/` | complete | `logo.tsx`, `page-header.tsx`, `planned-feature.tsx`, `sample-data-notice.tsx`, `stat-card.tsx`, `search-filter-bar.tsx`, `auth-form.tsx`, `auth-guard.tsx`, `home-hero-visual.tsx`, `home-previews.tsx`, `home-sections.tsx`, `workflow-stepper.tsx`, `hazard-section.tsx`, `contact-form.tsx`, `citizen-sos-form.tsx`, `citizen-sos-receipt.tsx`, `citizen-requests-view.tsx`, `citizen-dashboard-view.tsx`, `citizen-alerts-view.tsx`, `citizen-safe-places-view.tsx`, `citizen-family-safety-view.tsx`, `citizen-preparedness-view.tsx`. |
 | `src/components/layout/` | complete | `public-header.tsx` (`PublicHeader` / `PublicNav` with live session state), `public-footer.tsx` (structured multi-column footer), `public-shell.tsx`, `portal-shell.tsx` (wrapped in `AuthGuard`), `portal-sidebar.tsx`, `portal-header.tsx` (session expiry label, working logout, persistent SOS CTA across `/citizen/*`). |
 | `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `citizenBottomNav`, `portalConfigs`, `workspaces`, `authRoutes`. |
 | `src/lib/api.ts` | complete | Typed fetch wrapper matching real auth & incident endpoints (`Bearer` token, `ApiError`, `isUnauthorized`, auto-clear & event dispatch on authenticated `401`). |
@@ -103,7 +103,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | `/dev/components` | complete (temporary) | Temporary UI & design system preview page (`src/app/dev/components/`); remove in Phase J. |
 | `/login` & `/register` | complete | Connected to real `POST /api/auth/login` and `POST /api/auth/signup` with validation, loading state, `?next=` redirect, and `?expired=1` banner. |
 | Public sub-routes (`/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`) | complete | Phase E2 public subpages: mission/principles, interactive 5-stage stepper, emergency kit & helplines, 7-hazard data-driven guides, and validated contact form with honest "not connected yet" state. |
-| Citizen routes (`/citizen/*`) | partial | **F1 complete** (`dashboard`, `sos` connected to live `POST /api/incidents` + Geolocation API, `requests` filtering live `GET /api/incidents` by user); F2 (`alerts`, `safe-places`, `family-safety`, `preparedness`) stubbed. |
+| Citizen routes (`/citizen/*`) | complete | All 7 citizen screens complete: `dashboard` (live summary), `sos` (live `POST /api/incidents` + Geolocation), `requests` (live user incidents), `alerts` (filterable sample advisories), `safe-places` (sector locator + sample shelters), `family-safety` (SMS check-in builder + local plan), `preparedness` (interactive 72h checklist). |
 | Response routes (`/response/*`) | stubbed | `layout.tsx` (`PortalShell`), `/response` redirect, and all 10 route stubs wired. |
 | Command routes (`/command/*`) | stubbed | `layout.tsx` (`PortalShell`), `/command` redirect, and all 7 route stubs wired. |
 | Recovery routes (`/recovery/*`) | stubbed | `layout.tsx` (`PortalShell`), `/recovery` redirect, and all 5 route stubs wired. |
@@ -117,7 +117,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 - [x] **Phase C**: Layout shells and navigation (completed)
 - [x] **Phase D**: Auth and API integration (completed)
 - [x] **Phase E**: Public website (E1: Home & E2: Subpages completed)
-- [ ] **Phase F**: Citizen portal (**F1 completed**; F2 pending)
+- [x] **Phase F**: Citizen portal (F1 & F2 completed)
 - [ ] **Phase G**: Unified Response operations (G1, G2, G3)
 - [ ] **Phase H**: Government Command centre (H1, H2)
 - [ ] **Phase I**: Recovery workspace
@@ -129,7 +129,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 
 1. **Offline font fetch on clean cache**: `src/app/layout.tsx` uses `next/font/google`, which requires network access to `fonts.googleapis.com` when `.next` font cache is not warm.
 2. **No lint script**: `frontend/package.json` has no `lint` script and `eslint` / `eslint-config-next` are not installed (awaiting dependency approval if desired).
-3. **Workspace content pending Phases F–I**: All public pages (`/`, `/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`, `/login`, `/register`) and client-side `AuthGuard` across `/citizen`, `/response`, `/command`, and `/recovery` are live; portal feature views remain minimal stubs until Phases F–I.
+3. **Workspace content pending Phases G–I**: Public website, auth/session protection, and all 7 Citizen Portal screens are complete; Unified Response (Phase G), Government Command (Phase H), and Recovery (Phase I) remain minimal stubs until their phases.
 4. **Temporary preview route**: `/dev/components` exists for Phase B verification and should be deleted in Phase J.
 5. **CORS port sensitivity**: Running Next.js on port `5500` aligns with `.env.example` (`FRONTEND_URL=http://localhost:5500`). If run on port `3000` in an environment where `FRONTEND_URL=http://localhost:5500` is set, backend CORS will block browser requests.
 6. **Legacy files preserved**: `frontend/index.html`, `frontend/css/`, `frontend/js/`, and `frontend/server.js` remain intact until migration is verified.
