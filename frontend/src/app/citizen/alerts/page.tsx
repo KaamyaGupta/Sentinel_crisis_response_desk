@@ -1,18 +1,25 @@
+import { BookOpen } from "lucide-react";
+import { CitizenAlertsView } from "@/components/shared/citizen-alerts-view";
 import { PageHeader } from "@/components/shared/page-header";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { Button } from "@/components/ui/button";
+
+export const metadata = { title: "Public Alerts" };
 
 export default function CitizenAlertsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow="Citizen Portal"
-        title="Public alerts"
-        description="Regional advisories, weather warnings, and official safety notices."
+        title="Regional advisories & safety notices"
+        description="Structured protective guidance organised by severity and hazard type."
+        actions={
+          <Button href="/disasters" variant="outline" size="sm">
+            <BookOpen className="size-4" aria-hidden />
+            Hazard guides
+          </Button>
+        }
       />
-      <PlannedFeature
-        title="Alert feed"
-        description="Structured emergency alert cards (clearly labelled as sample data until live feeds exist) will be built in Phase F."
-      />
+      <CitizenAlertsView />
     </div>
   );
 }
