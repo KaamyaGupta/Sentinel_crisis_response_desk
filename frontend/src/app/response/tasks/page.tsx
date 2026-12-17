@@ -1,18 +1,7 @@
-import { PageHeader } from "@/components/shared/page-header";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { ResponseTasksView } from "@/components/shared/response-tasks-view";
+
+export const metadata = { title: "Response Tasks" };
 
 export default function ResponseTasksPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Unified Response"
-        title="Field tasks"
-        description="Track assigned rescue, medical, and relief field tasks."
-      />
-      <PlannedFeature
-        title="Task dispatch workspace"
-        description="Task assignment table, status filtering, and detail drawer will be built in Phase G."
-      />
-    </div>
-  );
+  return <ResponseTasksView />;
 }
