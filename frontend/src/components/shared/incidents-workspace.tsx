@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { ApiError, fetchIncidents } from "@/lib/api";
 import { getValidToken } from "@/lib/auth";
-import { formatDateTime } from "@/lib/utils";
+import { cn, formatDateTime } from "@/lib/utils";
 import type { Incident, Severity } from "@/types";
 
 const severityWeight: Record<Severity, number> = {
@@ -167,55 +167,45 @@ export function IncidentsWorkspace({
         <StatCard label="Resolved & closed" value={loading ? "…" : resolvedCount} hint="Completed response" icon={CheckCircle2} tone="teal" />
       </div>
 
+      {mode === "command" ? (
+        <div className="surface flex flex-wrap items-center gap-2 p-3" aria-label="Central command presets">
+          <span className="px-2 font-mono text-xs text-ink-soft">CENTRAL VIEWS:</span>
+          {[
+            { label: "All district records", sev: "all", st: "all" },
+            { label: "Escalated critical", sev: "critical", st: "active" },
+            { label: "Awaiting triage", sev: "all", st: "reported" },
+            { label: "Active field response", sev: "all", st: "in-progress" },
+            { label: "Contained & closed", sev: "all", st: "done" },
+          ].map((preset) => {
+            const active = severity === preset.sev && status === preset.st;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => { setSeverity(preset.sev); setStatus(preset.st); }}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+                  active ? "bg-navy text-ivory" : "bg-ivory-deep text-navy hover:bg-mist",
+                )}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       <SearchFilterBar
         search={search}
         onSearchChange={setSearch}
         searchLabel="Search incidents"
         searchPlaceholder="Search title, location, reporter, or ID..."
         filters={[
-          {
-            id: "severity",
-            label: "Severity",
-            value: severity,
-            onChange: setSeverity,
-            options: [
-              { value: "all", label: "All severities" },
-              { value: "critical", label: "Critical" },
-              { value: "high", label: "High" },
-              { value: "medium", label: "Medium" },
-              { value: "low", label: "Low" },
-            ],
-          },
-          {
-            id: "status",
-            label: "Status",
-            value: status,
-            onChange: setStatus,
-            options: [
-              { value: "all", label: "All statuses" },
-              { value: "active", label: "Active open" },
-              { value: "reported", label: "Reported" },
-              { value: "in-progress", label: "In progress" },
-              { value: "resolved", label: "Resolved" },
-              { value: "closed", label: "Closed" },
-            ],
-          },
-          {
-            id: "sort",
-            label: "Sort order",
-            value: sort,
-            onChange: setSort,
-            options: [
-              { value: "priority", label: "Priority first" },
-              { value: "newest", label: "Newest first" },
-            ],
-          },
+          { id: "severity", label: "Severity", value: severity, onChange: setSeverity, options: [{ value: "all", label: "All severities" }, { value: "critical", label: "Critical" }, { value: "high", label: "High" }, { value: "medium", label: "Medium" }, { value: "low", label: "Low" }] },
+          { id: "status", label: "Status", value: status, onChange: setStatus, options: [{ value: "all", label: "All statuses" }, { value: "active", label: "Active open" }, { value: "done", label: "Resolved & closed" }, { value: "reported", label: "Reported" }, { value: "in-progress", label: "In progress" }, { value: "resolved", label: "Resolved" }, { value: "closed", label: "Closed" }] },
+          { id: "sort", label: "Sort order", value: sort, onChange: setSort, options: [{ value: "priority", label: "Priority first" }, { value: "newest", label: "Newest first" }] },
         ]}
-        onReset={() => {
-          setSearch("");
-          setSeverity("all");
-          setStatus("all");
-        }}
+        onReset={() => { setSearch(""); setSeverity("all"); setStatus("all"); }}
       />
 
       {loading ? (
