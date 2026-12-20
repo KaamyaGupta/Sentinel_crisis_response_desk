@@ -1,18 +1,7 @@
-import { PageHeader } from "@/components/shared/page-header";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { RecoveryDashboardView } from "@/components/shared/recovery-dashboard-view";
+
+export const metadata = { title: "Recovery Overview" };
 
 export default function RecoveryDashboardPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Recovery Workspace"
-        title="Community recovery overview"
-        description="Track damage surveys, essential service restoration, and household assistance."
-      />
-      <PlannedFeature
-        title="Recovery milestones"
-        description="Progress bars and community recovery timelines will be built in Phase I."
-      />
-    </div>
-  );
+  return <RecoveryDashboardView />;
 }
