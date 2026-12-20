@@ -91,7 +91,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | Fonts (`src/app/layout.tsx`) | complete | Loads `Plus_Jakarta_Sans`, `Inter`, `IBM_Plex_Mono` via `next/font/google` with CSS variables (`--font-jakarta`, `--font-inter`, `--font-plex`). Note: requires network access on first build. |
 | Tailwind / `src/app/globals.css` | complete | Tailwind v4 `@theme inline` defines `#172d46` (`navy`), `#f7f6f2` (`ivory`), `#477c78` (`teal`), `#d69b43` (`amber`), `#b94d49` (`alert`), `#e8ecef` (`mist`), font vars, radius/shadow tokens, focus ring, `surface` utility, reduced motion. |
 | `src/components/ui/` | complete | `button.tsx`, `card.tsx`, `badge.tsx`, `forms.tsx` (`Field`, `TextInput`, `TextArea`, `SelectInput`, `Input`, `Select`, `Textarea`, `SearchInput`, `FilterSelect`), `tabs.tsx`, `modal.tsx`, `table.tsx` (`Table`, `THead`, `TBody`, `Tr`, `Th`, `Td`), `states.tsx`, `timeline.tsx`, `profile-menu.tsx`, `toast.tsx`, `page-heading.tsx`. |
-| `src/components/shared/` | complete | Core shared primitives + `data-table.tsx`, `detail-panel.tsx`, `incident-report-modal.tsx`, `incident-detail-drawer.tsx`, `incidents-workspace.tsx`, `response-dashboard-view.tsx`, `response-tasks-view.tsx`, `operations-map-view.tsx`, `response-teams-view.tsx`, `response-medical-view.tsx`, and Citizen/Public modules. |
+| `src/components/shared/` | complete | Core shared primitives + Unified Response + Government Command + Recovery modules (`recovery-dashboard-view`, `recovery-damage-view`, `recovery-restoration-view`, `recovery-assistance-view`, `recovery-reports-view`) + Citizen/Public modules. |
 | `src/components/layout/` | complete | `public-header.tsx` (`PublicHeader` / `PublicNav` with live session state), `public-footer.tsx` (structured multi-column footer), `public-shell.tsx`, `portal-shell.tsx` (wrapped in `AuthGuard`), `portal-sidebar.tsx`, `portal-header.tsx` (session expiry label, working logout, persistent SOS CTA across `/citizen/*`). |
 | `src/config/navigation.ts` | complete | Defines `publicNav`, `citizenNav`, `responseNav` (all 8 groups), `commandNav`, `recoveryNav`, `citizenBottomNav`, `portalConfigs`, `workspaces`, `authRoutes`. |
 | `src/lib/api.ts` | complete | Typed fetch wrapper matching real auth & incident endpoints (`Bearer` token, `ApiError`, `isUnauthorized`, auto-clear & event dispatch on authenticated `401`). |
@@ -104,9 +104,9 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 | `/login` & `/register` | complete | Connected to real `POST /api/auth/login` and `POST /api/auth/signup` with validation, loading state, `?next=` redirect, and `?expired=1` banner. |
 | Public sub-routes (`/about`, `/how-it-works`, `/resources`, `/disasters`, `/contact`) | complete | Phase E2 public subpages: mission/principles, interactive 5-stage stepper, emergency kit & helplines, 7-hazard data-driven guides, and validated contact form with honest "not connected yet" state. |
 | Citizen routes (`/citizen/*`) | complete | All 7 citizen screens complete: `dashboard` (live summary), `sos` (live `POST /api/incidents` + Geolocation), `requests` (live user incidents), `alerts` (filterable sample advisories), `safe-places` (sector locator + sample shelters), `family-safety` (SMS check-in builder + local plan), `preparedness` (interactive 72h checklist). |
-| Response routes (`/response/*`) | partial | **G1 & G2 complete** (`dashboard`, `incidents` live CRUD, `tasks`, `map` with layer toggles & side list, `teams` roster, `medical` hospital directory with sample-labelled capacity bars); G3 (`resources`, `organisations`, `deliveries`, `reports`) stubbed. |
-| Command routes (`/command/*`) | stubbed | `layout.tsx` (`PortalShell`), `/command` redirect, and all 7 route stubs wired. |
-| Recovery routes (`/recovery/*`) | stubbed | `layout.tsx` (`PortalShell`), `/recovery` redirect, and all 5 route stubs wired. |
+| Response routes (`/response/*`) | complete | All 10 Unified Response screens complete: `dashboard`, `incidents` (live CRUD), `tasks`, `map` (layer toggles + side list), `teams`, `medical` (hospital directory + capacity bars), `resources`, `organisations`, `deliveries`, and `reports` (live incident SitRep snapshot + sample briefings). |
+| Command routes (`/command/*`) | complete | All 7 Government Command screens complete: `dashboard` (3-zone workspace), `incidents` (central preset filters + shared drawer), `map` (regional map + corridors), `resources` (reserve pools), `organisations` (liaison desks), `reports` (live SitRep + escalation tiers), and `activity` (chronological `Timeline` combining live API timestamps & session log). |
+| Recovery routes (`/recovery/*`) | complete | All 5 Recovery screens complete: `dashboard` (warm restoration bars + milestone `Timeline`), `damage-assessment` (ward survey `DataTable` + `DetailPanel`), `restoration` (utility reconnection bars + `Timeline`), `assistance` (walk-in grant & document camp directory + clipboard checklist), and `reports` (live resolved-case share + community bulletins). |
 
 ---
 
@@ -118,9 +118,9 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 - [x] **Phase D**: Auth and API integration (completed)
 - [x] **Phase E**: Public website (E1: Home & E2: Subpages completed)
 - [x] **Phase F**: Citizen portal (F1 & F2 completed)
-- [ ] **Phase G**: Unified Response operations (**G1 & G2 completed**; G3 pending)
-- [ ] **Phase H**: Government Command centre (H1, H2)
-- [ ] **Phase I**: Recovery workspace
+- [x] **Phase G**: Unified Response operations (G1, G2 & G3 completed)
+- [x] **Phase H**: Government Command centre (H1 & H2 completed)
+- [x] **Phase I**: Recovery workspace (completed)
 - [ ] **Phase J**: QA, cleanup, deployment
 
 ---
@@ -129,7 +129,7 @@ All routes require `Authorization: Bearer <token>` (`incidentRoutes.js:20`, `inc
 
 1. **Offline font fetch on clean cache**: `src/app/layout.tsx` uses `next/font/google`, which requires network access to `fonts.googleapis.com` when `.next` font cache is not warm.
 2. **No lint script**: `frontend/package.json` has no `lint` script and `eslint` / `eslint-config-next` are not installed (awaiting dependency approval if desired).
-3. **Workspace content pending Phases G–I**: Public website, auth/session protection, and all 7 Citizen Portal screens are complete; Unified Response (Phase G), Government Command (Phase H), and Recovery (Phase I) remain minimal stubs until their phases.
+3. **Final QA & cleanup pending Phase J**: All 5 portals/areas (Public, Citizen, Unified Response, Government Command, Recovery) are complete; Phase J will remove `/dev/components`, perform full QA/a11y audit, and propose deployment options.
 4. **Temporary preview route**: `/dev/components` exists for Phase B verification and should be deleted in Phase J.
 5. **CORS port sensitivity**: Running Next.js on port `5500` aligns with `.env.example` (`FRONTEND_URL=http://localhost:5500`). If run on port `3000` in an environment where `FRONTEND_URL=http://localhost:5500` is set, backend CORS will block browser requests.
 6. **Legacy files preserved**: `frontend/index.html`, `frontend/css/`, `frontend/js/`, and `frontend/server.js` remain intact until migration is verified.
