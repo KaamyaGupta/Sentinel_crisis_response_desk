@@ -1,18 +1,7 @@
-import { PageHeader } from "@/components/shared/page-header";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { ResponseReportsView } from "@/components/shared/response-reports-view";
+
+export const metadata = { title: "Field Reports" };
 
 export default function ResponseReportsPage() {
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Unified Response"
-        title="Field reports"
-        description="Situation reports, shift summaries, and incident resolution logs."
-      />
-      <PlannedFeature
-        title="Response situation reports"
-        description="Structured incident and shift summary views will be built in Phase G."
-      />
-    </div>
-  );
+  return <ResponseReportsView mode="response" />;
 }
